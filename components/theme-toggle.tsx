@@ -19,13 +19,13 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="fixed top-6 right-6 z-50 w-12 h-12 rounded-2xl bg-cyan-100/40 dark:bg-slate-800/40 backdrop-blur-xl border border-blue-200 dark:border-cyan-800 hover:bg-cyan-100/60 dark:hover:bg-slate-800/60 transition-all duration-300 flex items-center justify-center group"
+      className="fixed top-6 right-6 z-50 w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:bg-gray-200 dark:hover:bg-gray-800 hover:border-blue-600 dark:hover:border-blue-500 transition-all duration-300 flex items-center justify-center group"
       aria-label="Toggle theme"
     >
       {theme === "dark" ? (
-        <Sun className="w-5 h-5 text-blue-700 dark:text-cyan-300 group-hover:rotate-180 transition-transform duration-500" />
+        <Sun className="w-4 h-4 text-black dark:text-white group-hover:rotate-180 transition-transform duration-500" />
       ) : (
-        <Moon className="w-5 h-5 text-blue-700 dark:text-cyan-300 group-hover:-rotate-12 transition-transform duration-300" />
+        <Moon className="w-4 h-4 text-black dark:text-white group-hover:-rotate-12 transition-transform duration-300" />
       )}
     </button>
   )
