@@ -2,10 +2,11 @@
 
 import { useState, useRef } from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 
 export function FloatingCat() {
   const [isAnimating, setIsAnimating] = useState(false)
+  const [hearts, setHearts] = useState<number[]>([])
   const audioRef = useRef<HTMLAudioElement>(null)
 
   const handlePlay = () => {
@@ -15,11 +16,50 @@ export function FloatingCat() {
     }
     setIsAnimating(true)
     setTimeout(() => setIsAnimating(false), 800)
+
+    // Add hearts
+    const heartId = Date.now()
+    setHearts((prev) => [...prev, heartId, heartId + 1, heartId + 2])
+    setTimeout(() => {
+      setHearts((prev) => prev.filter((id) => id !== heartId && id !== heartId + 1 && id !== heartId + 2))
+    }, 2000)
   }
 
   return (
     <>
       <audio ref={audioRef} src="/meow.mp3" preload="auto" />
+
+      {/* Floating Hearts */}
+      <AnimatePresence>
+        {hearts.map((heartId, index) => (
+          <motion.div
+            key={heartId}
+            initial={{
+              opacity: 1,
+              y: 0,
+              scale: 0,
+              right: 70 + (index - 1) * 30,
+            }}
+            animate={{
+              opacity: [1, 1, 0],
+              y: -150,
+              scale: [0.5, 1.5, 1],
+            }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: 2,
+              ease: "easeOut"
+            }}
+            className="fixed bottom-32 z-50 pointer-events-none text-4xl"
+            style={{
+              right: `${70 + (index - 1) * 35}px`,
+            }}
+          >
+            ❤️
+          </motion.div>
+        ))}
+      </AnimatePresence>
+
       <motion.div
         className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-3 cursor-pointer group"
         onClick={handlePlay}
