@@ -31,28 +31,28 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f5f1ed;
+  background: #f1f5f9;
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #1a1410;
+  background: #0f172a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4a574;
+  background: #06b6d4;
   border-radius: 3px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #78350f;
+  background: #164e63;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a67c52;
+  background: #0891b2;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #92400e;
+  background: #155e75;
 }
 
 /* Typography improvements */
@@ -71,7 +71,7 @@ body {
 
 /* Elegant focus states */
 *:focus-visible {
-  outline: 2px solid #a67c52;
+  outline: 2px solid #06b6d4;
   outline-offset: 2px;
   border-radius: 8px;
 }
