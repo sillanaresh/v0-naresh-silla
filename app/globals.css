@@ -1,11 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Apply SF Pro font throughout */
+/* Apply luxury fonts - Playfair Display for serif headings, Inter for sans-serif body */
 @layer base {
   html {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    font-family: "Inter", sans-serif;
   }
 
   h1,
@@ -14,9 +16,7 @@
   h4,
   h5,
   h6 {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-family: "Playfair Display", serif;
   }
 }
 
@@ -31,28 +31,16 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #ffffff;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #f5f1ed;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3b82f6;
+  background: #d4a574;
   border-radius: 3px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #2563eb;
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6;
+  background: #a67c52;
 }
 
 /* Typography improvements */
@@ -71,16 +59,9 @@ body {
 
 /* Elegant focus states */
 *:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid #a67c52;
   outline-offset: 2px;
   border-radius: 8px;
-}
-
-/* Cat jiggle animation */
-@keyframes jiggle {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-5deg); }
-  75% { transform: rotate(5deg); }
 }
 
 /* Smooth transitions for all interactive elements */

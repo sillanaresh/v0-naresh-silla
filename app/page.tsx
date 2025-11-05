@@ -14,22 +14,14 @@ import {
   Brain,
   Star,
   Sparkles,
-  Download,
-  Calendar,
-  ExternalLink,
 } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { useEffect, useState } from "react"
 import Image from "next/image"
-import { motion, useScroll, useTransform } from "framer-motion"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { FloatingCat } from "@/components/floating-cat"
 
 export default function Portfolio() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [isVisible, setIsVisible] = useState(false)
-  const { scrollYProgress } = useScroll()
-  const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0])
 
   useEffect(() => {
     setIsVisible(true)
@@ -40,668 +32,478 @@ export default function Portfolio() {
     return () => window.removeEventListener("mousemove", handleMouseMove)
   }, [])
 
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, ease: "easeOut" },
-  }
-
-  const staggerContainer = {
-    animate: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  }
-
   return (
-    <div className="min-h-screen bg-white dark:bg-black overflow-hidden transition-colors duration-500">
-      {/* Scroll Progress Bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-blue-600 dark:bg-blue-500 origin-left z-50"
-        style={{ scaleX: scrollYProgress }}
-      />
-
-      {/* Theme Toggle */}
-      <ThemeToggle />
-
-      {/* Floating Cat */}
-      <FloatingCat />
-
-      {/* Animated Background */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <motion.div
-          className="absolute w-96 h-96 bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-3xl"
+    <div className="min-h-screen bg-[#f5f1ed] overflow-hidden">
+      <div className="fixed inset-0 pointer-events-none">
+        <div
+          className="absolute w-96 h-96 bg-gradient-to-r from-amber-100/20 to-orange-100/20 rounded-full blur-3xl"
           style={{
             left: mousePosition.x / 15,
             top: mousePosition.y / 15,
             transform: "translate(-50%, -50%)",
           }}
         />
-        <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-blue-500/3 dark:bg-blue-500/5 rounded-full blur-2xl animate-pulse" />
-        <div className="absolute bottom-1/3 left-1/3 w-80 h-80 bg-blue-500/3 dark:bg-blue-500/5 rounded-full blur-2xl" />
+        <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-amber-100/15 rounded-full blur-2xl" />
+        <div className="absolute bottom-1/3 left-1/3 w-80 h-80 bg-orange-100/10 rounded-full blur-2xl" />
       </div>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center">
-        <div className="max-w-8xl mx-auto px-16 py-20 w-full">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+      <section className="relative">
+        <div className="max-w-7xl mx-auto px-6 py-20 lg:py-32">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="space-y-10"
+            <div
+              className={`space-y-8 transition-all duration-1000 ease-out ${isVisible ? "translate-x-0 opacity-100" : "-translate-x-8 opacity-0"}`}
             >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-                className="inline-flex items-center gap-2 backdrop-blur-xl border border-gray-200 dark:border-gray-800 text-black dark:text-white px-4 py-2 rounded-full text-xs font-semibold bg-gray-50 dark:bg-gray-900 shadow-lg"
-              >
-                <Award className="w-3 h-3 text-blue-600 dark:text-blue-500" />
-                AI Hackathon Winner • Top 10% Performer
-              </motion.div>
-
-              <div className="space-y-4">
-                <h1 className="text-5xl text-black dark:text-white tracking-tight font-bold lg:text-6xl leading-none">
-                  Naresh Silla
-                </h1>
-                <p className="text-base lg:text-base font-normal text-gray-800 dark:text-gray-200">
-                  Product Manager - AI
-                </p>
+              <div className="inline-flex items-center gap-3 backdrop-blur-xl border border-amber-200 text-amber-900 px-5 py-2.5 rounded-full text-sm font-semibold bg-amber-50/40">
+                <Award className="w-4 h-4 text-amber-700" />
+                AI Hackathon Winner • Rookie Award Winner
               </div>
 
-              <p className="text-base max-w-2xl leading-relaxed font-normal text-gray-700 dark:text-gray-300">
+              <div className="space-y-4">
+                <h1 className="text-5xl font-serif text-amber-950 tracking-tight font-bold lg:text-7xl">
+                  Naresh Silla
+                </h1>
+                <p className="text-2xl lg:text-3xl font-light text-amber-900">Product Manager - AI</p>
+              </div>
+
+              <p className="text-lg max-w-2xl leading-relaxed font-normal text-amber-800">
                 Transforming Generative AI and Machine Learning prototypes into production-ready products that drive
                 revenue growth, enhance user engagement, and deliver measurable business impact.
               </p>
 
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap gap-3 pt-4">
-                <motion.a
-                  href="#contact"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold text-base shadow-lg hover:shadow-xl transition-all duration-300 group"
-                >
-                  <Calendar className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-                  Schedule a Call
-                </motion.a>
-                <motion.a
-                  href="https://docs.google.com/document/d/14xW41znBuZOh-tadS56Gbxb2dImFIuHgVgNeoldXG2I/edit?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-2 bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-800 text-black dark:text-white px-6 py-3 rounded-xl font-semibold text-base hover:border-blue-600 dark:hover:border-blue-500 transition-all duration-300 group"
-                >
-                  <ExternalLink className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                  View Resume
-                </motion.a>
+              <div className="flex flex-wrap gap-4 pt-6">
+                <div className="flex items-center gap-3 backdrop-blur-xl border border-amber-200 px-6 py-3 rounded-2xl hover:bg-amber-50/60 transition-all duration-300 group bg-amber-50/30">
+                  <TrendingUp className="w-5 h-5 text-amber-700 group-hover:scale-110 transition-transform duration-200" />
+                  <span className="font-medium text-amber-950">+$30M Revenue Impact</span>
+                </div>
+                <div className="flex items-center gap-3 backdrop-blur-xl border border-amber-200 px-6 py-3 rounded-2xl hover:bg-amber-50/60 transition-all duration-300 group bg-amber-50/30">
+                  <Users className="w-5 h-5 text-amber-700 group-hover:scale-110 transition-transform duration-200" />
+                  <span className="font-medium text-amber-950">+18% DAU Growth</span>
+                </div>
+                <div className="flex items-center gap-3 backdrop-blur-xl border border-amber-200 px-6 py-3 rounded-2xl hover:bg-amber-50/60 transition-all duration-300 group bg-amber-50/30">
+                  <Zap className="w-5 h-5 text-amber-700 group-hover:scale-110 transition-transform duration-200" />
+                  <span className="font-medium text-amber-950">5× Productivity Gains</span>
+                </div>
               </div>
-
-              {/* Stats */}
-              <motion.div
-                variants={staggerContainer}
-                initial="initial"
-                animate="animate"
-                className="flex flex-wrap gap-4 pt-6"
-              >
-                {[
-                  { icon: TrendingUp, text: "+$30M Revenue Impact", color: "from-green-500 to-emerald-500" },
-                  { icon: Users, text: "+18% DAU Growth", color: "from-blue-500 to-cyan-500" },
-                  { icon: Zap, text: "5× Productivity Gains", color: "from-purple-500 to-pink-500" },
-                ].map((stat, i) => (
-                  <motion.div
-                    key={i}
-                    variants={fadeInUp}
-                    className="flex items-center gap-3 backdrop-blur-xl border border-blue-200/50 dark:border-cyan-800/50 px-6 py-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-900 transition-all duration-300 group bg-gray-50/80 dark:bg-gray-900/70 shadow-lg hover:shadow-xl"
-                  >
-                    <div className={`p-2 rounded-xl bg-gradient-to-br ${stat.color} shadow-md`}>
-                      <stat.icon className="w-4 h-4 text-white group-hover:scale-110 transition-transform duration-200" />
-                    </div>
-                    <span className="font-semibold text-black dark:text-white">{stat.text}</span>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </motion.div>
+            </div>
 
             {/* Right Content - Award Image */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="relative flex justify-center lg:justify-end"
+            <div
+              className={`relative transition-all duration-1000 delay-200 ease-out ${isVisible ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}
             >
-              <div className="relative group w-3/4">
+              <div className="relative group">
                 {/* Floating Elements */}
-                <Star className="absolute -top-3 -left-3 w-4 h-4 animate-pulse text-blue-600 dark:text-blue-500 z-10" />
+                <Star className="absolute -top-3 -left-3 w-4 h-4 animate-pulse text-amber-600" />
                 <Sparkles
-                  className="absolute -top-2 -right-4 w-3 h-3 text-blue-500 dark:text-blue-400 z-10"
+                  className="absolute -top-2 -right-4 w-3 h-3 text-amber-400/60"
                   style={{ animation: "pulse 2s ease-in-out infinite", animationDelay: "1s" }}
                 />
 
                 {/* Award Image with luxury styling */}
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.3 }}
-                  className="relative overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-800 hover:border-blue-600 dark:hover:border-blue-500 transition-all duration-500 shadow-2xl"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent z-10" />
+                <div className="relative overflow-hidden rounded-3xl bg-amber-50/50 backdrop-blur-xl border border-amber-200 group-hover:border-amber-300 transition-all duration-500">
+                  <div className="absolute inset-0 bg-gradient-to-t from-amber-900/10 to-transparent z-10" />
                   <Image
                     src="/images/rookie-award.png"
                     alt="Naresh Silla receiving Rookie Award at Capillary Technologies"
-                    width={525}
-                    height={375}
+                    width={600}
+                    height={400}
                     className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
-                    priority
                   />
-                  <div className="absolute bottom-3 left-3 right-3 z-20">
-                    <div className="bg-white/95 dark:bg-black/95 backdrop-blur-xl rounded-xl p-3 border border-gray-200 dark:border-gray-800 shadow-xl">
-                      <p className="text-xs font-semibold text-black dark:text-white flex items-center gap-2">
-                        <Award className="w-3 h-3 text-blue-600 dark:text-blue-500" />
-                        Rookie Award Winner 2024
-                      </p>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                        Given to top 10% employees at Capillary Technologies
-                      </p>
+                  <div className="absolute bottom-6 left-6 right-6 z-20">
+                    <div className="bg-amber-50/90 backdrop-blur-xl rounded-2xl p-4 border border-amber-200">
+                      <p className="text-sm font-medium text-amber-950">🏆 Rookie Award Winner</p>
+                      <p className="text-xs text-amber-700 mt-1">Given to top 10% employees at Capillary</p>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Professional Summary */}
-      <section className="py-32 relative">
-        <div className="max-w-7xl mx-auto px-16">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-24"
-          >
-            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-black dark:text-white mb-6 tracking-tight">
+      <section className="py-24 relative">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-amber-950 mb-6 tracking-tight">
               Professional Impact
             </h2>
-            <p className="text-base text-gray-700 dark:text-gray-300 font-light">
+            <p className="text-xl text-amber-800 font-light">
               6 years of transforming AI prototypes into revenue-driving products
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            className="grid md:grid-cols-3 gap-8"
-          >
-            {[
-              {
-                icon: TrendingUp,
-                title: "Revenue Growth",
-                description:
-                  "Delivered product roadmaps resulting in +US $30M revenue impact across multiple brands and markets.",
-                gradient: "from-green-500 to-emerald-600",
-              },
-              {
-                icon: Users,
-                title: "User Engagement",
-                description:
-                  "Achieved +18% increase in Daily Active Users through innovative gamification and AI-driven features.",
-                gradient: "from-blue-500 to-cyan-600",
-              },
-              {
-                icon: Zap,
-                title: "Operational Excellence",
-                description:
-                  "95% reduction in setup time and 5× productivity gains through intelligent automation and AI copilots.",
-                gradient: "from-purple-500 to-pink-600",
-              },
-            ].map((item, i) => (
-              <motion.div key={i} variants={fadeInUp}>
-                <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-2 border-gray-200 dark:border-gray-800 hover:border-blue-600 dark:hover:border-blue-500 hover:bg-white/80 dark:hover:bg-slate-900/60 transition-all duration-500 group h-full shadow-xl hover:shadow-2xl hover:-translate-y-2">
-                  <CardContent className="p-10 text-center h-full flex flex-col">
-                    <div
-                      className={`w-20 h-20 bg-gradient-to-br ${item.gradient} rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-all duration-300 shadow-lg`}
-                    >
-                      <item.icon className="w-10 h-10 text-white" />
-                    </div>
-                    <h3 className="text-base font-serif font-bold text-black dark:text-white mb-6">
-                      {item.title}
-                    </h3>
-                    <p className="text-gray-700 dark:text-gray-300 font-light leading-relaxed text-base flex-grow">
-                      {item.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="bg-amber-50/40 backdrop-blur-xl border border-amber-200 hover:border-amber-300 hover:bg-amber-50/60 transition-all duration-500 group">
+              <CardContent className="p-8 text-center">
+                <div className="w-16 h-16 bg-amber-100/60 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-100/80 transition-colors duration-300">
+                  <TrendingUp className="w-8 h-8 text-amber-700" />
+                </div>
+                <h3 className="text-2xl font-serif font-bold text-amber-950 mb-4">Revenue Growth</h3>
+                <p className="text-amber-800 font-light leading-relaxed">
+                  Delivered product roadmaps resulting in +US $30M revenue impact across multiple brands and markets.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="backdrop-blur-xl border border-amber-200 hover:border-amber-300 hover:bg-amber-50/60 transition-all duration-500 group bg-amber-50/40">
+              <CardContent className="p-8 text-center">
+                <div className="w-16 h-16 bg-amber-100/60 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-100/80 transition-colors duration-300">
+                  <Users className="w-8 h-8 text-amber-700" />
+                </div>
+                <h3 className="text-2xl font-serif font-bold text-amber-950 mb-4">User Engagement</h3>
+                <p className="text-amber-800 font-light leading-relaxed">
+                  Achieved +18% increase in Daily Active Users through innovative gamification and AI-driven features.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="backdrop-blur-xl border border-amber-200 hover:border-amber-300 hover:bg-amber-50/60 transition-all duration-500 group bg-amber-50/40">
+              <CardContent className="p-8 text-center">
+                <div className="w-16 h-16 bg-amber-100/60 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-100/80 transition-colors duration-300">
+                  <Zap className="w-8 h-8 text-amber-700" />
+                </div>
+                <h3 className="text-2xl font-serif font-bold text-amber-950 mb-4">Operational Excellence</h3>
+                <p className="text-amber-800 font-light leading-relaxed">
+                  95% reduction in setup time and 5× productivity gains through intelligent automation and AI copilots.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </section>
 
       {/* Work Experience */}
-      <section className="py-32 bg-gradient-to-b from-transparent via-cyan-50/40 to-transparent dark:via-cyan-950/20 relative">
-        <div className="max-w-7xl mx-auto px-16">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-24"
-          >
-            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-black dark:text-white mb-6 tracking-tight">
+      <section className="py-24 bg-amber-50/30 relative">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-amber-950 mb-6 tracking-tight">
               Work Experience
             </h2>
-            <p className="text-base text-gray-700 dark:text-gray-300 font-light">
-              Transforming ideas into impactful products
-            </p>
-          </motion.div>
+            <p className="text-xl text-amber-800 font-light">Transforming ideas into impactful products</p>
+          </div>
 
           <div className="space-y-12">
             {/* Capillary Technologies */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <Card className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border-2 border-gray-200 dark:border-gray-800 hover:border-blue-600 dark:hover:border-blue-500 transition-all duration-500 group shadow-xl hover:shadow-2xl">
-                <CardContent className="p-12">
-                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-10">
-                    <div>
-                      <h3 className="text-base font-serif font-bold text-black dark:text-white mb-3">
-                        Capillary Technologies
-                      </h3>
-                      <p className="text-base text-gray-600 dark:text-gray-400 font-light">Product Manager</p>
-                    </div>
-                    <div className="text-gray-600 dark:text-gray-400 font-light text-base mt-2 lg:mt-0">
-                      Feb 2023 – Present
+            <Card className="bg-amber-50/40 backdrop-blur-xl border border-amber-200 hover:border-amber-300 transition-all duration-500 group">
+              <CardContent className="p-10">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8">
+                  <div>
+                    <h3 className="text-2xl font-serif font-bold text-amber-950 mb-2">Capillary Technologies</h3>
+                    <p className="text-xl text-amber-700 font-light">Product Manager </p>
+                  </div>
+                  <div className="text-amber-700 font-light">Feb 2023 – Present</div>
+                </div>
+
+                <div className="grid lg:grid-cols-3 gap-10">
+                  <div className="space-y-6">
+                    <h4 className="text-lg font-medium text-amber-950 flex items-center gap-3">
+                      <Brain className="w-5 h-5 text-amber-700" />
+                      AiRA Copilot
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 bg-amber-700 rounded-full"></div>
+                        <span className="text-sm text-amber-800 font-light">95% reduction in setup time</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 bg-amber-700 rounded-full"></div>
+                        <span className="text-sm text-amber-800 font-light">5× increase in team throughput</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 bg-amber-700 rounded-full"></div>
+                        <span className="text-sm text-amber-800 font-light">100% quality assurance</span>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="grid lg:grid-cols-3 gap-10">
-                    {[
-                      {
-                        icon: Brain,
-                        title: "AiRA Copilot",
-                        items: ["95% reduction in setup time", "5× increase in team throughput", "100% quality assurance"],
-                      },
-                      {
-                        icon: Target,
-                        title: "Milestones & Streaks Engine",
-                        items: ["+18% increase in active users", "US $30M annualized revenue impact", "10M events processed daily"],
-                      },
-                      {
-                        icon: TrendingUp,
-                        title: "Alternate Currencies",
-                        items: ["+17% campaign participation", "25% reduction in liability", "6 months deployment"],
-                      },
-                    ].map((project, i) => (
-                      <div key={i} className="space-y-6">
-                        <h4 className="text-base font-semibold text-black dark:text-white flex items-center gap-3">
-                          <div className="p-2 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-600 shadow-md">
-                            <project.icon className="w-5 h-5 text-white" />
-                          </div>
-                          {project.title}
-                        </h4>
-                        <div className="space-y-3">
-                          {project.items.map((item, j) => (
-                            <div key={j} className="flex items-start gap-3">
-                              <div className="w-2 h-2 bg-blue-600 dark:bg-cyan-400 rounded-full mt-2 flex-shrink-0"></div>
-                              <span className="text-base text-gray-700 dark:text-gray-300 font-light">{item}</span>
-                            </div>
-                          ))}
-                        </div>
+                  <div className="space-y-6">
+                    <h4 className="text-lg font-medium text-amber-950 flex items-center gap-3">
+                      <Target className="w-5 h-5 text-amber-700" />
+                      Milestones & Streaks Engine
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 bg-amber-700 rounded-full"></div>
+                        <span className="text-sm text-amber-800 font-light">+18% increase in active users</span>
                       </div>
-                    ))}
+                      <div className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 bg-amber-700 rounded-full"></div>
+                        <span className="text-sm text-amber-800 font-light">US $30M annualized revenue impact</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 bg-amber-700 rounded-full"></div>
+                        <span className="text-sm text-amber-800 font-light">10M events processed daily</span>
+                      </div>
+                    </div>
                   </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+
+                  <div className="space-y-6">
+                    <h4 className="text-lg font-medium text-amber-950 flex items-center gap-3">
+                      <TrendingUp className="w-5 h-5 text-amber-700" />
+                      Alternate Currencies
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 bg-amber-700 rounded-full"></div>
+                        <span className="text-sm text-amber-800 font-light">+17% campaign participation</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 bg-amber-700 rounded-full"></div>
+                        <span className="text-sm text-amber-800 font-light">25% reduction in liability</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-1.5 h-1.5 bg-amber-700 rounded-full"></div>
+                        <span className="text-sm text-amber-800 font-light">6 months deployment</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
             {/* Accenture AI */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <Card className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border-2 border-gray-200 dark:border-gray-800 hover:border-blue-600 dark:hover:border-blue-500 transition-all duration-500 group shadow-xl hover:shadow-2xl">
-                <CardContent className="p-12">
-                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-10">
-                    <div>
-                      <h3 className="text-base font-serif font-bold text-black dark:text-white mb-3">
-                        Accenture AI
-                      </h3>
-                      <p className="text-base text-gray-600 dark:text-gray-400 font-light">
-                        Data Science Practitioner
-                      </p>
-                    </div>
-                    <div className="text-gray-600 dark:text-gray-400 font-light text-base mt-2 lg:mt-0">
-                      Jul 2021 – Jan 2023
-                    </div>
+            <Card className="bg-amber-50/40 backdrop-blur-xl border border-amber-200 hover:border-amber-300 transition-all duration-500 group">
+              <CardContent className="p-10">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8">
+                  <div>
+                    <h3 className="text-2xl font-serif font-bold text-amber-950 mb-2">Accenture AI</h3>
+                    <p className="text-xl text-amber-700 font-light">Data Science Practitioner</p>
                   </div>
+                  <div className="text-amber-700 font-light">Jul 2021 – Jan 2023</div>
+                </div>
 
-                  <div className="rounded-3xl p-10 border-2 border-gray-200 dark:border-gray-800 bg-blue-50/50 dark:bg-blue-900/20">
-                    <h4 className="text-base font-semibold text-black dark:text-white mb-8">
-                      Migration Runtime Suite
-                    </h4>
-                    <div className="grid md:grid-cols-3 gap-10">
-                      {[
-                        { value: "6,000+", label: "Engineer-hours saved annually" },
-                        { value: "±8%", label: "Mean Absolute Error" },
-                        { value: "200+", label: "Concurrent migration runs" },
-                      ].map((stat, i) => (
-                        <div key={i} className="text-center">
-                          <div className="text-4xl font-light text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-cyan-700 dark:from-blue-400 dark:to-cyan-400 mb-3">
-                            {stat.value}
-                          </div>
-                          <div className="text-sm text-gray-600 dark:text-gray-300 font-light">{stat.label}</div>
-                        </div>
-                      ))}
+                <div className="rounded-3xl p-8 border border-amber-200 bg-amber-50/30">
+                  <h4 className="text-lg font-medium text-amber-950 mb-6">Migration Runtime Suite</h4>
+                  <div className="grid md:grid-cols-3 gap-8">
+                    <div className="text-center">
+                      <div className="text-3xl font-light text-amber-700 mb-2">6,000+</div>
+                      <div className="text-sm text-amber-700 font-light">Engineer-hours saved annually</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-light text-amber-700 mb-2">±8%</div>
+                      <div className="text-sm text-amber-700 font-light">Mean Absolute Error</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-light text-amber-700 mb-2">200+</div>
+                      <div className="text-sm text-amber-700 font-light">Concurrent migration runs</div>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+                </div>
+              </CardContent>
+            </Card>
 
             {/* Curl Analytics */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <Card className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border-2 border-gray-200 dark:border-gray-800 hover:border-blue-600 dark:hover:border-blue-500 transition-all duration-500 group shadow-xl hover:shadow-2xl">
-                <CardContent className="p-12">
-                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-10">
-                    <div>
-                      <h3 className="text-base font-serif font-bold text-black dark:text-white mb-3">
-                        Curl Analytics
-                      </h3>
-                      <p className="text-base text-gray-600 dark:text-gray-400 font-light">Data Scientist</p>
-                    </div>
-                    <div className="text-gray-600 dark:text-gray-400 font-light text-base mt-2 lg:mt-0">
-                      Oct 2019 – Jul 2021
-                    </div>
+            <Card className="bg-amber-50/40 backdrop-blur-xl border border-amber-200 hover:border-amber-300 transition-all duration-500 group">
+              <CardContent className="p-10">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8">
+                  <div>
+                    <h3 className="text-2xl font-serif font-bold text-amber-950 mb-2">Curl Analytics</h3>
+                    <p className="text-xl text-amber-700 font-light">Data Scientist</p>
                   </div>
+                  <div className="text-amber-700 font-light">Oct 2019 – Jul 2021</div>
+                </div>
 
-                  <div className="rounded-3xl p-10 border-2 border-gray-200 dark:border-gray-800 bg-blue-50/50 dark:bg-blue-900/20">
-                    <h4 className="text-base font-semibold text-black dark:text-white mb-8">
-                      Global Lead – Time Prediction Platform
-                    </h4>
-                    <div className="grid md:grid-cols-4 gap-8">
-                      {[
-                        { value: "100K+", label: "Customers served" },
-                        { value: "16", label: "ERP systems" },
-                        { value: "20%", label: "Reduction in support tickets" },
-                        { value: "8%", label: "Sales increase" },
-                      ].map((stat, i) => (
-                        <div key={i} className="text-center">
-                          <div className="text-4xl font-light text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-cyan-700 dark:from-blue-400 dark:to-cyan-400 mb-3">
-                            {stat.value}
-                          </div>
-                          <div className="text-sm text-gray-600 dark:text-gray-300 font-light">{stat.label}</div>
-                        </div>
-                      ))}
+                <div className="rounded-3xl p-8 border border-amber-200 bg-amber-50/30">
+                  <h4 className="text-lg font-medium text-amber-950 mb-6">Global Lead – Time Prediction Platform</h4>
+                  <div className="grid md:grid-cols-4 gap-6">
+                    <div className="text-center">
+                      <div className="text-3xl font-light text-amber-700 mb-2">100K+</div>
+                      <div className="text-sm text-amber-700 font-light">Customers served</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-light text-amber-700 mb-2">16</div>
+                      <div className="text-sm text-amber-700 font-light">ERP systems</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-light text-amber-700 mb-2">20%</div>
+                      <div className="text-sm text-amber-700 font-light">Reduction in support tickets</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-light text-amber-700 mb-2">8%</div>
+                      <div className="text-sm text-amber-700 font-light">Sales increase</div>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
       {/* Skills */}
-      <section className="py-32 relative">
-        <div className="max-w-7xl mx-auto px-16">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-24"
-          >
-            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-black dark:text-white mb-6 tracking-tight">
+      <section className="py-24 relative">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-amber-950 mb-6 tracking-tight">
               Skills & Expertise
             </h2>
-            <p className="text-base text-gray-700 dark:text-gray-300 font-light">
-              Bridging the gap between technology and business impact
-            </p>
-          </motion.div>
+            <p className="text-xl text-amber-800 font-light">Bridging the gap between technology and business impact</p>
+          </div>
 
           <div className="grid lg:grid-cols-2 gap-12">
-            {[
-              {
-                icon: Target,
-                title: "Product Management",
-                skills: [
-                  "Product Strategy",
-                  "User Research",
-                  "A/B Testing",
-                  "Go-to-Market Strategy",
-                  "KPI Analytics",
-                  "Technical Documentation",
-                  "PRDs",
-                  "Stakeholder Management",
-                  "Cross-functional Collaboration",
-                  "Agile",
-                  "Scrum",
-                  "Executive Communication",
-                  "Wireframing",
-                  "Prototyping",
-                  "Market Research",
-                  "UX/UI",
-                  "Figma",
-                  "Customer Discovery",
-                  "Product-Market Fit",
-                  "OKRs",
-                  "Jira",
-                  "Confluence",
-                ],
-                gradient: "from-blue-500 to-cyan-600",
-              },
-              {
-                icon: Code,
-                title: "Technical Skills",
-                skills: [
-                  "Python",
-                  "SQL",
-                  "Machine Learning",
-                  "Large Language Models",
-                  "OpenAI API",
-                  "API Design",
-                  "HLD",
-                  "Agentic flows",
-                ],
-                gradient: "from-purple-500 to-pink-600",
-              },
-            ].map((category, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-              >
-                <Card className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border-2 border-gray-200 dark:border-gray-800 hover:border-blue-600 dark:hover:border-blue-500 transition-all duration-500 group h-full shadow-xl hover:shadow-2xl">
-                  <CardContent className="p-12">
-                    <div className="flex items-center gap-4 mb-10">
-                      <div
-                        className={`w-16 h-16 bg-gradient-to-br ${category.gradient} rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-lg`}
-                      >
-                        <category.icon className="w-8 h-8 text-white" />
-                      </div>
-                      <h3 className="text-base font-serif font-bold text-black dark:text-white">
-                        {category.title}
-                      </h3>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {category.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-black dark:text-white px-3 py-1.5 rounded-lg text-sm font-normal hover:bg-gray-200 dark:hover:bg-gray-700 hover:border-blue-600 dark:hover:border-blue-500 transition-all duration-200"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+            <Card className="bg-amber-50/40 backdrop-blur-xl border border-amber-200 hover:border-amber-300 transition-all duration-500 group">
+              <CardContent className="p-10">
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="w-12 h-12 bg-amber-100/60 rounded-2xl flex items-center justify-center group-hover:bg-amber-100/80 transition-colors duration-300">
+                    <Target className="w-6 h-6 text-amber-700" />
+                  </div>
+                  <h3 className="text-2xl font-serif font-bold text-amber-950">Product Management</h3>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  {[
+                    "Product Strategy",
+                    "User Research",
+                    "A/B Testing",
+                    "Go-to-Market Strategy",
+                    "KPI Analytics",
+                    "Technical Documentation",
+                    "PRDs",
+                    "Stakeholder Management",
+                    "Cross-functional Collaboration",
+                    "Agile",
+                    "Scrum",
+                    "Executive Communication",
+                    "Wireframing",
+                    "Prototyping",
+                    "Market Research",
+                    "UX/UI",
+                    "Figma",
+                    "Customer Discovery",
+                    "Product-Market Fit",
+                    "OKRs",
+                    "Jira",
+                    "Confluence",
+                  ].map((skill) => (
+                    <span
+                      key={skill}
+                      className="bg-amber-100/40 border border-amber-200 text-amber-900 px-4 py-2 rounded-xl text-sm font-light hover:bg-amber-100/60 hover:border-amber-300 transition-all duration-200"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="backdrop-blur-xl border border-amber-200 hover:border-amber-300 transition-all duration-500 group bg-amber-50/40">
+              <CardContent className="p-10">
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="w-12 h-12 bg-amber-100/60 rounded-2xl flex items-center justify-center group-hover:bg-amber-100/80 transition-colors duration-300">
+                    <Code className="w-6 h-6 text-amber-700" />
+                  </div>
+                  <h3 className="text-2xl font-serif font-bold text-amber-950">Technical Skills</h3>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  {[
+                    "Python",
+                    "SQL",
+                    "Machine Learning",
+                    "Large Language Models",
+                    "OpenAI API",
+                    "API Design",
+                    "HLD",
+                    "Agentic flows",
+                  ].map((skill) => (
+                    <span
+                      key={skill}
+                      className="bg-amber-100/40 border border-amber-200 text-amber-900 px-4 py-2 rounded-xl text-sm font-light hover:bg-amber-100/60 hover:border-amber-300 transition-all duration-200"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
       {/* Education */}
-      <section className="py-32 bg-gradient-to-b from-transparent via-cyan-50/40 to-transparent dark:via-cyan-950/20 relative">
-        <div className="max-w-7xl mx-auto px-16">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-24"
-          >
-            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-black dark:text-white mb-6 tracking-tight">
-              Education
-            </h2>
-          </motion.div>
+      <section className="py-24 bg-amber-50/30 relative">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-amber-950 mb-6 tracking-tight">Education</h2>
+          </div>
 
-          <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-            {[
-              {
-                icon: Database,
-                degree: "PGDM, Business Analytics",
-                institution: "IIDT, Tirupati",
-                year: "2018 – 2019",
-                gradient: "from-green-500 to-emerald-600",
-              },
-              {
-                icon: Zap,
-                degree: "B.Tech, Electronics & Communication",
-                institution: "Andhra University, Visakhapatnam",
-                year: "2014 – 2018",
-                gradient: "from-orange-500 to-red-600",
-              },
-            ].map((edu, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-              >
-                <Card className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border-2 border-gray-200 dark:border-gray-800 hover:border-blue-600 dark:hover:border-blue-500 transition-all duration-500 group h-full shadow-xl hover:shadow-2xl hover:-translate-y-2">
-                  <CardContent className="p-12 text-center">
-                    <div
-                      className={`w-20 h-20 bg-gradient-to-br ${edu.gradient} rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-all duration-300 shadow-lg`}
-                    >
-                      <edu.icon className="w-10 h-10 text-white" />
-                    </div>
-                    <h3 className="text-base font-serif font-bold text-black dark:text-white mb-4">
-                      {edu.degree}
-                    </h3>
-                    <p className="text-gray-700 dark:text-gray-300 mb-3 font-light text-base">{edu.institution}</p>
-                    <p className="text-gray-600 dark:text-gray-400 font-light text-base">{edu.year}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Card className="bg-amber-50/40 backdrop-blur-xl border border-amber-200 hover:border-amber-300 transition-all duration-500 group">
+              <CardContent className="p-10 text-center">
+                <div className="w-16 h-16 bg-amber-100/60 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-100/80 transition-colors duration-300">
+                  <Database className="w-8 h-8 text-amber-700" />
+                </div>
+                <h3 className="text-xl font-serif font-bold text-amber-950 mb-3">PGDM, Business Analytics</h3>
+                <p className="text-amber-800 mb-2 font-light">IIDT, Tirupati</p>
+                <p className="text-amber-700 font-light">2018 – 2019</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-amber-50/40 backdrop-blur-xl border border-amber-200 hover:border-amber-300 transition-all duration-500 group">
+              <CardContent className="p-10 text-center">
+                <div className="w-16 h-16 bg-amber-100/60 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-100/80 transition-colors duration-300">
+                  <Zap className="w-8 h-8 text-amber-700" />
+                </div>
+                <h3 className="text-xl font-serif font-bold text-amber-950 mb-3">
+                  B.Tech, Electronics & Communication
+                </h3>
+                <p className="text-amber-800 mb-2 font-light">Andhra University, Visakhapatnam</p>
+                <p className="text-amber-700 font-light">2014 – 2018</p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
       {/* Contact */}
-      <section id="contact" className="py-32 relative">
-        <div className="max-w-5xl mx-auto px-16 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-4xl lg:text-5xl font-serif font-bold text-black dark:text-white mb-6 tracking-tight">
-              Let's Connect
-            </h2>
-            <p className="text-base text-gray-700 dark:text-gray-300 mb-20 font-light">
-              Ready to transform AI prototypes into revenue-driving products
-            </p>
-          </motion.div>
+      <section className="py-24 relative">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-4xl lg:text-5xl font-serif font-bold text-amber-950 mb-6 tracking-tight">
+            Let's Connect
+          </h2>
+          <p className="text-xl text-amber-800 mb-16 font-light">
+            Ready to transform AI prototypes into revenue-driving products
+          </p>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            className="grid md:grid-cols-3 gap-8"
-          >
-            {[
-              {
-                icon: Mail,
-                title: "Email",
-                value: "silla.naresh@gmail.com",
-                href: "mailto:silla.naresh@gmail.com",
-                gradient: "from-blue-500 to-cyan-600",
-              },
-              {
-                icon: Phone,
-                title: "Phone",
-                value: "+91-7093808678",
-                href: "tel:+917093808678",
-                gradient: "from-green-500 to-emerald-600",
-              },
-              {
-                icon: Linkedin,
-                title: "LinkedIn",
-                value: "Connect with me",
-                href: "https://www.linkedin.com/in/naresh-silla",
-                gradient: "from-blue-600 to-indigo-600",
-              },
-            ].map((contact, i) => (
-              <motion.a
-                key={i}
-                href={contact.href}
-                target={contact.href.startsWith("http") ? "_blank" : undefined}
-                rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                variants={fadeInUp}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="group"
-              >
-                <Card className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border-2 border-gray-200 dark:border-gray-800 hover:border-blue-600 dark:hover:border-blue-500 transition-all duration-300 shadow-xl hover:shadow-2xl">
-                  <CardContent className="p-10 text-center">
-                    <div
-                      className={`w-16 h-16 bg-gradient-to-br ${contact.gradient} rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-200 shadow-lg`}
-                    >
-                      <contact.icon className="w-8 h-8 text-white" />
-                    </div>
-                    <h3 className="text-base font-semibold text-black dark:text-white mb-3 flex items-center justify-center gap-2">
-                      {contact.title}
-                      {contact.href.startsWith("http") && <ExternalLink className="w-4 h-4" />}
-                    </h3>
-                    <p className="text-gray-700 dark:text-gray-300 font-light">{contact.value}</p>
-                  </CardContent>
-                </Card>
-              </motion.a>
-            ))}
-          </motion.div>
+          <div className="grid md:grid-cols-3 gap-8">
+            <a href="mailto:silla.naresh@gmail.com" className="group">
+              <Card className="bg-amber-50/40 backdrop-blur-xl border border-amber-200 hover:border-amber-300 hover:bg-amber-50/60 transition-all duration-300">
+                <CardContent className="p-8 text-center">
+                  <Mail className="w-8 h-8 text-amber-700 mx-auto mb-4 group-hover:scale-110 transition-transform duration-200" />
+                  <h3 className="text-lg font-medium text-amber-950 mb-2">Email</h3>
+                  <p className="text-amber-800 font-light">silla.naresh@gmail.com</p>
+                </CardContent>
+              </Card>
+            </a>
+
+            <a href="tel:+917093808678" className="group">
+              <Card className="bg-amber-50/40 backdrop-blur-xl border border-amber-200 hover:border-amber-300 hover:bg-amber-50/60 transition-all duration-300">
+                <CardContent className="p-8 text-center">
+                  <Phone className="w-8 h-8 text-amber-700 mx-auto mb-4 group-hover:scale-110 transition-transform duration-200" />
+                  <h3 className="text-lg font-medium text-amber-950 mb-2">Phone</h3>
+                  <p className="text-amber-800 font-light">+91-7093808678</p>
+                </CardContent>
+              </Card>
+            </a>
+
+            <a href="#" className="group">
+              <Card className="bg-amber-50/40 backdrop-blur-xl border border-amber-200 hover:border-amber-300 hover:bg-amber-50/60 transition-all duration-300">
+                <CardContent className="p-8 text-center">
+                  <Linkedin className="w-8 h-8 text-amber-700 mx-auto mb-4 group-hover:scale-110 transition-transform duration-200" />
+                  <h3 className="text-lg font-medium text-amber-950 mb-2">LinkedIn</h3>
+                  <p className="text-amber-800 font-light">Connect with me</p>
+                </CardContent>
+              </Card>
+            </a>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-16 border-t-2 border-gray-200 dark:border-gray-800 bg-gradient-to-b from-transparent to-blue-50/60 dark:to-slate-950/30">
-        <div className="max-w-7xl mx-auto px-16 text-center">
-          <p className="text-gray-600 dark:text-gray-400 font-light text-base">
-            © 2025 Naresh Silla. Transforming AI into business impact.
-          </p>
+      <footer className="py-12 border-t border-amber-200 bg-amber-50/50">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <p className="text-amber-700 font-light">© 2025 Naresh Silla. Transforming AI into business impact.</p>
         </div>
       </footer>
     </div>
