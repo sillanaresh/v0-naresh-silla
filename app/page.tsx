@@ -84,7 +84,7 @@ export default function Portfolio() {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center">
-        <div className="max-w-8xl mx-auto px-6 py-20 w-full">
+        <div className="max-w-8xl mx-auto px-16 py-20 w-full">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             {/* Left Content */}
             <motion.div
@@ -172,13 +172,13 @@ export default function Portfolio() {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="relative"
+              className="relative flex justify-center lg:justify-end"
             >
-              <div className="relative group">
+              <div className="relative group w-3/4">
                 {/* Floating Elements */}
-                <Star className="absolute -top-4 -left-4 w-5 h-5 animate-pulse text-blue-600 dark:text-blue-500 z-10" />
+                <Star className="absolute -top-3 -left-3 w-4 h-4 animate-pulse text-blue-600 dark:text-blue-500 z-10" />
                 <Sparkles
-                  className="absolute -top-3 -right-5 w-4 h-4 text-blue-500 dark:text-blue-400 z-10"
+                  className="absolute -top-2 -right-4 w-3 h-3 text-blue-500 dark:text-blue-400 z-10"
                   style={{ animation: "pulse 2s ease-in-out infinite", animationDelay: "1s" }}
                 />
 
@@ -192,15 +192,15 @@ export default function Portfolio() {
                   <Image
                     src="/images/rookie-award.png"
                     alt="Naresh Silla receiving Rookie Award at Capillary Technologies"
-                    width={700}
-                    height={500}
+                    width={525}
+                    height={375}
                     className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
                     priority
                   />
-                  <div className="absolute bottom-4 left-4 right-4 z-20">
-                    <div className="bg-white/95 dark:bg-black/95 backdrop-blur-xl rounded-xl p-4 border border-gray-200 dark:border-gray-800 shadow-xl">
-                      <p className="text-sm font-semibold text-black dark:text-white flex items-center gap-2">
-                        <Award className="w-4 h-4 text-blue-600 dark:text-blue-500" />
+                  <div className="absolute bottom-3 left-3 right-3 z-20">
+                    <div className="bg-white/95 dark:bg-black/95 backdrop-blur-xl rounded-xl p-3 border border-gray-200 dark:border-gray-800 shadow-xl">
+                      <p className="text-xs font-semibold text-black dark:text-white flex items-center gap-2">
+                        <Award className="w-3 h-3 text-blue-600 dark:text-blue-500" />
                         Rookie Award Winner 2024
                       </p>
                       <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
@@ -217,7 +217,7 @@ export default function Portfolio() {
 
       {/* Professional Summary */}
       <section className="py-32 relative">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -287,7 +287,7 @@ export default function Portfolio() {
 
       {/* Work Experience */}
       <section className="py-32 bg-gradient-to-b from-transparent via-cyan-50/40 to-transparent dark:via-cyan-950/20 relative">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -461,7 +461,7 @@ export default function Portfolio() {
 
       {/* Skills */}
       <section className="py-32 relative">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -563,7 +563,7 @@ export default function Portfolio() {
 
       {/* Education */}
       <section className="py-32 bg-gradient-to-b from-transparent via-cyan-50/40 to-transparent dark:via-cyan-950/20 relative">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -622,7 +622,7 @@ export default function Portfolio() {
 
       {/* Contact */}
       <section id="contact" className="py-32 relative">
-        <div className="max-w-5xl mx-auto px-6 text-center">
+        <div className="max-w-5xl mx-auto px-16 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -698,7 +698,7 @@ export default function Portfolio() {
 
       {/* Footer */}
       <footer className="py-16 border-t-2 border-gray-200 dark:border-gray-800 bg-gradient-to-b from-transparent to-blue-50/60 dark:to-slate-950/30">
-        <div className="max-w-7xl mx-auto px-6 text-center">
+        <div className="max-w-7xl mx-auto px-16 text-center">
           <p className="text-gray-600 dark:text-gray-400 font-light text-base">
             © 2025 Naresh Silla. Transforming AI into business impact.
           </p>
