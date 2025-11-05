@@ -56,7 +56,7 @@ export function FloatingCat() {
         </div>
         <div className="bg-white/95 dark:bg-black/95 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg border border-gray-200 dark:border-gray-800 group-hover:border-blue-500 dark:group-hover:border-blue-400 transition-all duration-300">
           <span className="text-xs font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
-            Play with me!
+            Meow
           </span>
         </div>
       </motion.div>
