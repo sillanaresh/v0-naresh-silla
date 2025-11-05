@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion"
 
 export function FloatingCat() {
   const [isAnimating, setIsAnimating] = useState(false)
-  const [hearts, setHearts] = useState<number[]>([])
+  const [hearts, setHearts] = useState<Array<{ id: number; x: number; y: number }>>([])
   const audioRef = useRef<HTMLAudioElement>(null)
 
   const handlePlay = () => {
@@ -17,12 +17,22 @@ export function FloatingCat() {
     setIsAnimating(true)
     setTimeout(() => setIsAnimating(false), 800)
 
-    // Add hearts
-    const heartId = Date.now()
-    setHearts((prev) => [...prev, heartId, heartId + 1, heartId + 2])
+    // Add 8 hearts that blast outward in different directions
+    const timestamp = Date.now()
+    const angles = [0, 45, 90, 135, 180, 225, 270, 315] // 8 directions
+    const newHearts = angles.map((angle, i) => ({
+      id: timestamp + i,
+      x: Math.cos((angle * Math.PI) / 180) * 100, // Convert to radians
+      y: Math.sin((angle * Math.PI) / 180) * 100
+    }))
+    setHearts((prev) => [...prev, ...newHearts])
+
+    // Remove hearts after animation
     setTimeout(() => {
-      setHearts((prev) => prev.filter((id) => id !== heartId && id !== heartId + 1 && id !== heartId + 2))
-    }, 2000)
+      setHearts((prev) => prev.filter((heart) =>
+        !newHearts.some((h) => h.id === heart.id)
+      ))
+    }, 1500)
   }
 
   return (
@@ -30,30 +40,29 @@ export function FloatingCat() {
       <audio ref={audioRef} src="/meow.mp3" preload="auto" />
 
       {/* Floating Hearts */}
-      <AnimatePresence>
-        {hearts.map((heartId, index) => (
+      <AnimatePresence mode="popLayout">
+        {hearts.map((heart) => (
           <motion.div
-            key={heartId}
+            key={heart.id}
             initial={{
               opacity: 1,
-              y: 0,
               scale: 0,
-              right: 70 + (index - 1) * 30,
+              x: 0,
+              y: 0
             }}
             animate={{
               opacity: [1, 1, 0],
-              y: -150,
-              scale: [0.5, 1.5, 1],
+              scale: [0, 1, 0.8],
+              x: heart.x,
+              y: heart.y
             }}
             exit={{ opacity: 0 }}
             transition={{
-              duration: 2,
-              ease: "easeOut"
+              duration: 1.5,
+              ease: [0.34, 1.56, 0.64, 1]
             }}
-            className="fixed bottom-32 z-50 pointer-events-none text-4xl"
-            style={{
-              right: `${70 + (index - 1) * 35}px`,
-            }}
+            className="fixed bottom-20 right-12 z-[999] pointer-events-none"
+            style={{ fontSize: '24px' }}
           >
             ❤️
           </motion.div>
